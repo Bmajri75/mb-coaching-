@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
 
 export default function Login() {
-  const { signIn } = useAuth()
+  const { signIn, signOut } = useAuth()
   const navigate = useNavigate()
   const [email,       setEmail]       = useState('')
   const [password,    setPassword]    = useState('')
@@ -21,9 +21,12 @@ export default function Login() {
     if (error) { setErreur('Email ou mot de passe incorrect.'); setLoading(false); return }
 
     const { data: profile } = await supabase.from('profiles').select('role').eq('id', data.user.id).single()
+    if (profile?.role === 'admin') { setLoading(false); navigate('/admin'); return }
+
+    // Compte valide mais pas admin : on ferme la session et on ne dit rien de plus.
+    await signOut()
     setLoading(false)
-    if (profile?.role === 'admin') navigate('/admin')
-    else setErreur('Accès non autorisé. Vérifiez que votre compte a le rôle admin dans Supabase.')
+    setErreur('Email ou mot de passe incorrect.')
   }
 
   async function envoyerReset(e) {
@@ -34,7 +37,8 @@ export default function Login() {
       redirectTo: 'https://citadel-coaching.fr/reset-password',
     })
     setLoading(false)
-    if (error) setErreur('Erreur : ' + error.message)
+    // Même réponse que l'adresse existe ou non, pour ne pas révéler les comptes.
+    if (error && error.status === 429) setErreur('Trop de demandes. Réessayez dans quelques minutes.')
     else setResetEnvoye(true)
   }
 
@@ -58,7 +62,7 @@ export default function Login() {
             <div className="text-center">
               <p className="text-green-400 font-heading text-sm mb-2">✓ Email envoyé</p>
               <p className="text-zinc-500 text-xs mb-4">
-                Vérifiez votre boîte mail et cliquez sur le lien de réinitialisation.
+                Si un compte existe pour cette adresse, un lien de réinitialisation vient d'être envoyé.
               </p>
               <button onClick={() => { setResetMode(false); setResetEnvoye(false) }}
                 className="text-amber-400 text-sm hover:underline">

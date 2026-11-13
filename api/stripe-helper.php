@@ -27,6 +27,7 @@ function json_response(int $code, array $data): void
 {
     http_response_code($code);
     header('Content-Type: application/json; charset=utf-8');
+    header('X-Content-Type-Options: nosniff');
     header('Cache-Control: no-store, no-cache, must-revalidate');
     header('Access-Control-Allow-Origin: ' . SITE_URL);
     header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
@@ -51,7 +52,42 @@ function only_method(string $allowed): void
 
 function get_json_body(): array
 {
-    return json_decode(file_get_contents('php://input'), true) ?? [];
+    // 20 Ko suffisent largement pour un formulaire : on ne lit pas plus.
+    $raw  = file_get_contents('php://input', false, null, 0, 20000);
+    $body = json_decode($raw === false ? '' : $raw, true);
+    return is_array($body) ? $body : [];
+}
+
+// Nettoie un champ texte reçu du navigateur : chaîne uniquement, sans caractères
+// de contrôle (retours à la ligne compris), longueur bornée.
+function clean_text($value, int $max = 200): string
+{
+    if (!is_string($value)) {
+        return '';
+    }
+    $value = preg_replace('/[\x00-\x1F\x7F]+/', ' ', $value);
+    $value = trim($value === null ? '' : $value);
+    return function_exists('mb_substr') ? mb_substr($value, 0, $max, 'UTF-8') : substr($value, 0, $max);
+}
+
+// Adresse e-mail valide, ou chaîne vide.
+function clean_email($value): string
+{
+    $email = clean_text($value, 254);
+    return filter_var($email, FILTER_VALIDATE_EMAIL) ? $email : '';
+}
+
+// Identifiant de session Stripe Checkout (cs_test_… ou cs_live_…).
+function valid_session_id($value): bool
+{
+    return is_string($value) && preg_match('/^cs_[a-zA-Z0-9_]{10,250}$/', $value) === 1;
+}
+
+// Les détails d'une erreur Stripe vont dans le journal du serveur, pas chez le visiteur.
+function stripe_error_response(array $result): void
+{
+    error_log('Stripe ' . $result['status'] . ' : ' . ($result['body']['error']['message'] ?? 'réponse illisible'));
+    json_response(502, ['error' => 'Le paiement est momentanément indisponible. Réessayez dans quelques minutes.']);
 }
 
 // Convertit "2026-05-21" → "Mercredi 21 mai 2026" sans extension intl

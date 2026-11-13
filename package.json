@@ -10,15 +10,16 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.111.0",
+    "dompurify": "^3.4.17",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.26.0"
+    "react-router-dom": "^7.18.5"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.1",
+    "@vitejs/plugin-react": "^5.2.0",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.13",
-    "vite": "^5.4.21"
+    "vite": "^7.3.8"
   }
 }

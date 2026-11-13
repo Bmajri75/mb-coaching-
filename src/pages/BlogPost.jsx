@@ -1,9 +1,18 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import DOMPurify from 'dompurify'
 import { useParams, Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { getArticleBySlug } from '../data/blog'
 import { useLang } from '../context/LangContext'
 import { useSEO }  from '../hooks/useSEO'
+
+// Le contenu d'un article est du HTML saisi dans l'admin : on ne garde que la mise en forme
+// de texte, pour qu'un compte admin compromis ne puisse pas injecter de script dans le site.
+const HTML_ARTICLE = {
+  ALLOWED_TAGS: ['p', 'br', 'strong', 'b', 'em', 'i', 'u', 'h2', 'h3', 'h4', 'ul', 'ol', 'li', 'blockquote', 'a', 'img', 'hr'],
+  ALLOWED_ATTR: ['href', 'src', 'alt', 'title'],
+  ALLOWED_URI_REGEXP: /^(?:https?:|mailto:|tel:|\/(?!\/))/i,
+}
 
 export default function BlogPost() {
   const { slug }  = useParams()
@@ -33,6 +42,7 @@ export default function BlogPost() {
   const titre   = article?._source === 'static' && lang === 'en' && article.titreEn   ? article.titreEn   : article?.titre   ?? ''
   const contenu = article?._source === 'static' && lang === 'en' && article.contenuEn ? article.contenuEn : article?.contenu ?? ''
   const desc    = article?._source === 'static' && lang === 'en' && article.descriptionEn ? article.descriptionEn : article?.description ?? ''
+  const contenuSur = useMemo(() => DOMPurify.sanitize(contenu, HTML_ARTICLE), [contenu])
 
   const blogSchema = article ? {
     '@context': 'https://schema.org',
@@ -99,7 +109,7 @@ export default function BlogPost() {
 
         <h1 className="section-title text-2xl sm:text-3xl md:text-4xl mb-6">{titre}</h1>
 
-        <div className="prose-article" dangerouslySetInnerHTML={{ __html: contenu }} />
+        <div className="prose-article" dangerouslySetInnerHTML={{ __html: contenuSur }} />
 
         <div className="mt-10 p-5 md:p-6 border border-amber-500/30 bg-amber-500/5 text-center">
           <p className="font-heading uppercase tracking-wide text-white mb-3">{cta.question}</p>

@@ -16,15 +16,17 @@ only_method('GET');
 
 // 🔐 Valide le session_id avec regex stricte (évite injection)
 $sessionId = $_GET['session_id'] ?? '';
-if (!$sessionId || !preg_match('/^cs_[a-zA-Z0-9_]+$/', $sessionId)) {
+if (!valid_session_id($sessionId)) {
     json_response(400, ['error' => 'session_id invalide ou manquant.']);
 }
 
 // Requête sécurisée à Stripe avec auth
 $result = stripe_request('GET', 'checkout/sessions/' . urlencode($sessionId));
+if ($result['status'] === 404) {
+    json_response(404, ['error' => 'Paiement introuvable.']);
+}
 if ($result['status'] !== 200) {
-    $msg = $result['body']['error']['message'] ?? 'Erreur Stripe.';
-    json_response(500, ['error' => $msg]);
+    stripe_error_response($result);
 }
 
 $session  = $result['body'];
@@ -39,10 +41,11 @@ $date       = $meta['date']       ?? '';
 $heure      = $meta['heure']      ?? '';
 $dateFr     = $date ? formater_date_fr($date) : '';
 
-// 🔐 Envoie emails UNIQUEMENT si paiement confirmé (status valide)
-// Évite les envois multiples avec vérification metadata
-if (($status === 'complete' || $status === 'paid') && $email && !($meta['email_sent'] ?? false)) {
-    envoyer_confirmation($email, $nom, $discipline, $dateFr, $heure, $tel);
+// 🔐 Envoie les emails UNIQUEMENT si le paiement est encaissé, et une seule fois par
+// paiement : recharger la page de confirmation ne renvoie rien.
+$paye = $status === 'complete' && ($session['payment_status'] ?? '') === 'paid';
+if ($paye && $email && !reservation_deja_traitee($sessionId)) {
+    envoyer_confirmation($email, $nom, $discipline, $dateFr, $heure, $tel, $sessionId);
 }
 
 json_response(200, [
@@ -63,7 +66,10 @@ json_response(200, [
  * - HTML sûr (pas d'injection)
  * - Pas de BCC (évite exposition d'adresses)
  */
-function envoyer_confirmation(string $emailClient, string $nom, string $discipline, string $dateFr, string $heure, string $tel): void {
+function envoyer_confirmation(string $emailClient, string $nom, string $discipline, string $dateFr, string $heure, string $tel, string $sessionId): void {
+    // Enregistré AVANT l'envoi : si deux requêtes arrivent en même temps, la seconde s'arrête là.
+    ajouter_creneau_reserve($nom, $emailClient, $discipline, $dateFr, $heure, $tel, $sessionId);
+
     $from    = 'Citadel Coaching <contact@citadel-coaching.fr>';
     $emailsCoach = ['contact@citadel-coaching.fr', 'bmajri@gmail.com'];
     $headers = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nFrom: $from";
@@ -148,8 +154,26 @@ function envoyer_confirmation(string $emailClient, string $nom, string $discipli
     foreach ($emailsCoach as $email) {
         mail($email, $sujetCoach, $corpsCoach, $headers);
     }
+}
 
-    ajouter_creneau_reserve($nom, $emailClient, $discipline, $dateFr, $heure, $tel);
+/**
+ * Vrai si ce paiement Stripe a déjà donné lieu à une confirmation.
+ */
+function reservation_deja_traitee(string $sessionId): bool {
+    $fichier = __DIR__ . '/../data/creneau-reserves.json';
+    if (!file_exists($fichier)) {
+        return false;
+    }
+    $reserves = json_decode((string) @file_get_contents($fichier), true);
+    if (!is_array($reserves)) {
+        return false;
+    }
+    foreach ($reserves as $r) {
+        if (is_array($r) && ($r['session_id'] ?? '') === $sessionId) {
+            return true;
+        }
+    }
+    return false;
 }
 
 /**
@@ -160,7 +184,7 @@ function envoyer_confirmation(string $emailClient, string $nom, string $discipli
  * - LOCK_EX évite corruption lors d'accès simultanés
  * - Validation que /data/ est writable
  */
-function ajouter_creneau_reserve(string $nom, string $email, string $discipline, string $dateFr, string $heure, string $tel): void {
+function ajouter_creneau_reserve(string $nom, string $email, string $discipline, string $dateFr, string $heure, string $tel, string $sessionId): void {
     $fichier = __DIR__ . '/../data/creneau-reserves.json';
     
     // Crée le dossier /data/ s'il n'existe pas
@@ -191,6 +215,7 @@ function ajouter_creneau_reserve(string $nom, string $email, string $discipline,
         'date'       => $dateFr,
         'heure'      => $heure,
         'tel'        => $tel,
+        'session_id' => $sessionId,
         'timestamp'  => time(),
     ];
     

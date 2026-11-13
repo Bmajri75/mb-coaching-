@@ -5,13 +5,16 @@ require_once __DIR__ . '/stripe-helper.php';
 only_method('GET');
 
 $sessionId = $_GET['session_id'] ?? '';
-if (!$sessionId) {
-    json_response(400, ['error' => 'session_id manquant.']);
+if (!valid_session_id($sessionId)) {
+    json_response(400, ['error' => 'session_id invalide ou manquant.']);
 }
 
 $result = stripe_request('GET', 'checkout/sessions/' . urlencode($sessionId));
+if ($result['status'] === 404) {
+    json_response(404, ['error' => 'Paiement introuvable.']);
+}
 if ($result['status'] !== 200) {
-    json_response(500, ['error' => $result['body']['error']['message'] ?? 'Erreur Stripe.']);
+    stripe_error_response($result);
 }
 
 $session = $result['body'];

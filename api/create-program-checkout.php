@@ -5,9 +5,9 @@ require_once __DIR__ . '/stripe-helper.php';
 only_method('POST');
 
 $body        = get_json_body();
-$programmeId = trim($body['programmeId'] ?? '');
-$email       = trim($body['email']       ?? '');
-$nom         = trim($body['nom']         ?? '');
+$programmeId = clean_text($body['programmeId'] ?? '', 60);
+$email       = clean_email($body['email']      ?? '');
+$nom         = clean_text($body['nom']         ?? '', 120);
 
 if (!$programmeId || !$email) {
     json_response(400, ['error' => 'Informations manquantes.']);
@@ -35,7 +35,7 @@ $result = stripe_request('POST', 'checkout/sessions', [
 ]);
 
 if ($result['status'] !== 200) {
-    json_response(500, ['error' => $result['body']['error']['message'] ?? 'Erreur Stripe.']);
+    stripe_error_response($result);
 }
 
 json_response(200, ['url' => $result['body']['url']]);

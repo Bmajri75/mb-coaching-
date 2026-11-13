@@ -5,15 +5,15 @@ require_once __DIR__ . '/stripe-helper.php';
 only_method('POST');
 
 $body       = get_json_body();
-$nom        = trim($body['nom']                ?? '');
-$email      = trim($body['email']              ?? '');
-$tel        = trim($body['tel']                ?? '');
-$discipline = trim($body['discipline']         ?? '');
-$ville      = trim($body['ville']              ?? '');
-$coach_id   = trim($body['preferred_coach_id'] ?? '');
+$nom        = clean_text($body['nom']                ?? '', 120);
+$email      = clean_email($body['email']             ?? '');
+$tel        = clean_text($body['tel']                ?? '', 30);
+$discipline = clean_text($body['discipline']         ?? '', 60);
+$ville      = clean_text($body['ville']              ?? '', 100);
+$coach_id   = clean_text($body['preferred_coach_id'] ?? '', 40);
 
 if (!$nom || !$email || !$discipline) {
-    json_response(400, ['error' => 'Informations incompletes (nom, email, discipline requis).']);
+    json_response(400, ['error' => 'Informations incompletes (nom, email valide, discipline requis).']);
 }
 
 $description = $ville ? "$nom - $ville" : $nom;
@@ -38,8 +38,7 @@ $result = stripe_request('POST', 'checkout/sessions', [
 ]);
 
 if ($result['status'] !== 200) {
-    $msg = isset($result['body']['error']['message']) ? $result['body']['error']['message'] : 'Erreur Stripe.';
-    json_response(500, ['error' => $msg]);
+    stripe_error_response($result);
 }
 
 json_response(200, ['url' => $result['body']['url']]);
