@@ -1,21 +1,26 @@
 import { useEffect } from 'react'
 
-export function useSEO({ title, description, canonical, structuredData }) {
+export function useSEO({ title, description, canonical, image, structuredData }) {
   useEffect(() => {
     document.title = title
 
-    const metaDesc = document.querySelector('meta[name="description"]')
-    if (metaDesc) metaDesc.setAttribute('content', description)
+    const set = (sel, attr, val) => {
+      const el = document.querySelector(sel)
+      if (el && val) el.setAttribute(attr, val)
+    }
 
-    const ogTitle = document.querySelector('meta[property="og:title"]')
-    if (ogTitle) ogTitle.setAttribute('content', title)
+    set('meta[name="description"]',       'content', description)
+    set('meta[property="og:title"]',      'content', title)
+    set('meta[property="og:description"]','content', description)
+    set('meta[property="og:url"]',        'content', canonical)
+    set('meta[name="twitter:title"]',     'content', title)
+    set('meta[name="twitter:description"]','content', description)
 
-    const ogDesc = document.querySelector('meta[property="og:description"]')
-    if (ogDesc) ogDesc.setAttribute('content', description)
+    if (canonical) set('link[rel="canonical"]', 'href', canonical)
 
-    if (canonical) {
-      const link = document.querySelector('link[rel="canonical"]')
-      if (link) link.setAttribute('href', canonical)
+    if (image) {
+      set('meta[property="og:image"]',       'content', image)
+      set('meta[name="twitter:image"]',      'content', image)
     }
 
     if (structuredData) {
@@ -33,5 +38,5 @@ export function useSEO({ title, description, canonical, structuredData }) {
       const sd = document.querySelector('script[data-page-schema]')
       if (sd) sd.remove()
     }
-  }, [title, description, canonical, structuredData])
+  }, [title, description, canonical, image, structuredData])
 }

@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { getProgrammeById } from '../data/programmes'
+import { useSEO } from '../hooks/useSEO'
 
 export default function ProgrammeDetail() {
   const { id } = useParams() // Récupère l'ID depuis l'URL
@@ -25,7 +26,11 @@ export default function ProgrammeDetail() {
     )
   }
 
-  document.title = `${programme.nom} — Citadel Coaching`
+  useSEO({
+    title:       `${programme.nom} — Programme PDF | Citadel Coaching`,
+    description: `Téléchargez le programme ${programme.nom} de Bechir Majri, coach MMA certifié BPJEPS à Paris. Techniques, exercices et progressions — ${programme.prix}€.`,
+    canonical:   `https://citadel-coaching.fr/programmes/${programme.id}`,
+  })
 
   const acheter = async (e) => {
     e.preventDefault()

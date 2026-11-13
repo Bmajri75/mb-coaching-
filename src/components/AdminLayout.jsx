@@ -3,10 +3,7 @@ import { NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
 const liens = [
-  { to: '/admin',             label: 'Dashboard',   icon: '▦' },
-  { to: '/admin/demandes',    label: 'Demandes',     icon: '✉' },
-  { to: '/admin/coachs',      label: 'Coachs',       icon: '👤' },
-  { to: '/admin/invitations', label: 'Invitations',  icon: '⊕' },
+  { to: '/admin/blog', label: 'Articles', icon: '✏' },
 ]
 
 export default function AdminLayout({ children }) {

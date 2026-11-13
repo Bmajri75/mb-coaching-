@@ -285,6 +285,117 @@ export const ARTICLES = [
       <p>As a certified MMA coach, former professional fighter and Gracie Barra Purple Belt, that vision guides everything I do. I do not teach my style. I help each person build their own by drawing from all the disciplines that made MMA what it is today.</p>
     `,
   },
+
+  {
+    slug:          'prix-coach-prive-paris',
+    titre:         'Prix d\'un Coach Privé à Paris : Ce que Vous Payez Vraiment',
+    titreEn:       'Price of a Private Coach in Paris: What You\'re Really Paying For',
+    description:   'Tarif d\'un coach sportif privé à Paris : ce qui se cache derrière le prix. Expertise, préparation, corrections en direct, adaptation. Un investissement qui change tout.',
+    descriptionEn: 'Cost of a private sports coach in Paris: what\'s behind the price. Expertise, preparation, real-time corrections, personalisation. An investment that changes everything.',
+    date:          '2026-08-12',
+    image:         '/photos/image_coaching.png',
+    contenu: `
+      <h2>Le prix d'un coach privé à Paris : la vraie question</h2>
+      <p>Quand on voit le tarif d'une séance de coaching privé à Paris — entre 70€ et 120€ l'heure selon les disciplines et l'expérience du coach — la première réaction est souvent : <em>« c'est cher »</em>. Mais cette réflexion part d'une erreur de calcul. Ce que vous payez, ce n'est pas une heure de présence. C'est une heure d'expertise concentrée entièrement sur vous.</p>
+      <p>Voici ce qui se passe réellement derrière ce tarif.</p>
+
+      <h2>Vous payez des années d'expertise, pas une heure de sport</h2>
+      <p>Un coach certifié BPJEPS en sports de contact a derrière lui des années de pratique intensive, de formations, de certifications, de combats, d'entraînements avec des athlètes de haut niveau. Chaque correction qu'il vous donne — un placement de garde, un angle de frappe, une sortie de clé — est le fruit de milliers d'heures passées à comprendre ces gestes dans ses moindres détails.</p>
+      <p>En MMA, en Muay Thai ou en BJJ, une mauvaise habitude prise au départ peut mettre des mois à corriger. Une bonne correction au bon moment peut vous faire gagner six mois de progression. C'est ça, la vraie valeur d'un coach privé à Paris.</p>
+
+      <h2>Le travail commence bien avant votre arrivée</h2>
+      <p>Ce que vous ne voyez pas, c'est tout ce qui se passe avant la séance. Un bon coach ne se pointe pas les mains dans les poches. Il réfléchit à votre profil, à vos objectifs, à ce que vous avez travaillé la dernière fois, à ce qui a bloqué, à ce qu'il faut consolider ou introduire. Il prépare un plan de séance adapté à vous spécifiquement — pas un plan générique copié-collé.</p>
+      <p>Et après la séance, le travail continue : analyse de votre progression, ajustements pour la prochaine session, parfois des vidéos ou des exercices complémentaires à faire seul. Vous payez une heure, mais le coach investit bien plus que ça sur vous.</p>
+
+      <h2>Les corrections en direct : ce que les cours collectifs ne peuvent pas offrir</h2>
+      <p>Dans un cours collectif à Paris, vous êtes entre 15 et 30 élèves. Le coach a physiquement le temps de vous corriger une, peut-être deux fois dans la séance. Et encore, si vous êtes chanceux.</p>
+      <p>En coaching privé, chaque répétition est observée. Chaque erreur est corrigée immédiatement — placement du pied, rotation des hanches, timing, angle, respiration. Ces micro-corrections permanentes sont ce qui fait la différence entre quelqu'un qui fait du sport et quelqu'un qui progresse vraiment. Un élève en coaching privé peut recevoir vingt corrections là où un élève en cours collectif en reçoit une.</p>
+      <p>En arts martiaux, les mauvaises habitudes s'ancrent vite et se corrigent lentement. Investir dans un coach privé dès le départ, c'est construire des bases solides dès la première séance.</p>
+
+      <h2>Une séance adaptée à votre état du jour</h2>
+      <p>Vous avez mal au genou ? Vous avez mal dormi ? Vous êtes à cran mentalement ? Un coach privé le voit, l'intègre et adapte la séance en temps réel. Pas question de vous faire enchaîner des round de sparring intense si votre épaule tire. La séance change de cap, se focalise sur ce qui est possible aujourd'hui, sans perdre en qualité.</p>
+      <p>C'est quelque chose qu'aucun cours collectif ne peut offrir. En groupe, le programme est le même pour tout le monde. En coaching privé, le programme c'est vous.</p>
+
+      <h2>3 à 4 séances par semaine : le rythme qui fait vraiment progresser</h2>
+      <p>Une séance par semaine, c'est un bon début. Mais pour une progression rapide et visible en MMA, Muay Thai ou BJJ, l'idéal est de 3 à 4 séances hebdomadaires. C'est le rythme auquel le corps et le cerveau intègrent vraiment les gestes, où la mémoire musculaire se construit.</p>
+      <p>À ce rythme, en quelques mois vous n'avez plus rien à voir avec le débutant qui hésitait sur sa garde. Vous avez des automatismes, de la fluidité, de la confiance.</p>
+
+      <h2>Les packs de séances : l'investissement qui a du sens</h2>
+      <p>Pour atteindre ce rythme sans exploser votre budget, les packs de séances sont la solution la plus intelligente. Vous vous engagez sur un cycle de coaching — plusieurs semaines, un vrai programme — et le coach peut planifier votre progression sur la durée.</p>
+      <p>C'est gagnant sur tous les plans : vous vous engagez sur la durée, ce qui accélère la progression, et le coach peut construire un vrai parcours sur plusieurs semaines plutôt qu'une succession de séances isolées.</p>
+      <p>Pensez-y comme un abonnement à votre progression plutôt qu'un achat à l'unité.</p>
+
+      <h2>La salle et l'équipement sont inclus</h2>
+      <p>Autre point que beaucoup oublient de calculer : quand vous prenez un cours de sport dans une salle classique, vous payez votre abonnement mensuel en plus de tout le reste. En coaching privé MMA à Paris, <strong>la salle et l'équipement utilisé sont inclus dans le tarif de la séance</strong>. Gants, protections, sac de frappe, tatamis — tout est prévu. Vous arrivez, vous vous entraînez, vous repartez.</p>
+      <p>Pas d'abonnement annuel, pas de frais cachés, pas de matériel à acheter en urgence. Le coût réel d'une séance privée, quand on l'intègre correctement, est souvent inférieur à ce que coûte un abonnement en salle classique additionné des cours collectifs spécialisés.</p>
+
+      <h2>Un investissement sur vous-même — et sur votre sécurité</h2>
+      <p>Les sports de combat ne sont pas que du sport. Le MMA, le Muay Thai et le BJJ sont parmi les disciplines les plus efficaces qui existent pour la self-défense réelle. Pas la self-défense chorégraphiée des films — la capacité concrète à gérer une situation d'agression, à garder son calme sous pression, à utiliser son corps efficacement.</p>
+      <p>En parallèle, les bénéfices sur le corps et le mental sont documentés : condition physique générale, gestion du stress, confiance en soi, discipline, concentration. C'est un investissement sur votre bien-être à long terme, pas une dépense.</p>
+      <p>Quand on regarde les choses sous cet angle, 90€ pour une heure de coaching privé à Paris avec un coach certifié BPJEPS et ancien combattant professionnel, c'est l'un des meilleurs rapports qualité/valeur que vous trouverez dans la capitale.</p>
+
+      <h2>En résumé : ce que comprend le tarif d'un coach privé à Paris</h2>
+      <ul>
+        <li><strong>Des années d'expertise</strong> concentrées sur votre progression</li>
+        <li><strong>Une préparation de séance</strong> personnalisée avant chaque rendez-vous</li>
+        <li><strong>Des corrections en direct</strong>, à chaque répétition, tout au long de la séance</li>
+        <li><strong>Une adaptation constante</strong> à votre état physique et mental du jour</li>
+        <li><strong>La salle et tout l'équipement</strong> inclus — sans abonnement supplémentaire</li>
+        <li><strong>Un suivi dans la durée</strong> pour construire une vraie progression</li>
+        <li><strong>Une pratique utile</strong> pour la self-défense et le bien-être général</li>
+      </ul>
+      <p>Si vous cherchez un coach MMA privé à Paris, la question n'est pas <em>« est-ce que c'est cher ? »</em> — c'est <em>« qu'est-ce que ça va me rapporter ? »</em>. Et la réponse, pour ceux qui s'y engagent vraiment, est toujours la même : bien plus que ce qu'ils ont investi.</p>
+    `,
+    contenuEn: `
+      <h2>The price of a private coach in Paris: the real question</h2>
+      <p>When you see the rate for a private coaching session in Paris — between €70 and €120 per hour depending on discipline and coach experience — the first reaction is often: <em>"that's expensive"</em>. But this thinking starts from a calculation error. What you're paying for isn't an hour of presence. It's an hour of expertise concentrated entirely on you.</p>
+      <p>Here's what actually happens behind that price.</p>
+
+      <h2>You're paying for years of expertise, not an hour of sport</h2>
+      <p>A BPJEPS-certified contact sports coach has years of intensive practice, training, certifications, fights, and training sessions with high-level athletes behind them. Every correction they give you — a guard position, a striking angle, a way out of a lock — is the result of thousands of hours spent understanding these movements in minute detail.</p>
+      <p>In MMA, Muay Thai or BJJ, a bad habit developed early can take months to correct. One good correction at the right moment can save you six months of progress. That's the real value of a private coach in Paris.</p>
+
+      <h2>The work starts long before you arrive</h2>
+      <p>What you don't see is everything that happens before the session. A good coach doesn't show up empty-handed. They think about your profile, your goals, what you worked on last time, what blocked, what needs consolidating or introducing. They prepare a session plan tailored specifically to you — not a generic copy-paste plan.</p>
+      <p>And after the session, the work continues: analysing your progress, adjusting for the next session, sometimes videos or supplementary exercises to do alone. You pay for one hour, but the coach invests much more than that in you.</p>
+
+      <h2>Real-time corrections: what group classes can't offer</h2>
+      <p>In a group class in Paris, there are between 15 and 30 students. The coach physically has time to correct you once, maybe twice in the session. And only if you're lucky.</p>
+      <p>In private coaching, every repetition is observed. Every mistake is corrected immediately — foot placement, hip rotation, timing, angle, breathing. These constant micro-corrections are what make the difference between someone doing sport and someone genuinely progressing. A private coaching student can receive twenty corrections where a group class student receives one.</p>
+
+      <h2>A session adapted to how you feel today</h2>
+      <p>Bad knee? Poor sleep? Mentally drained? A private coach sees it, integrates it and adapts the session in real time. No question of running intense sparring rounds if your shoulder is pulling. The session changes direction, focuses on what's possible today, without losing quality.</p>
+
+      <h2>3 to 4 sessions per week: the rhythm that drives real progress</h2>
+      <p>One session per week is a good start. But for rapid, visible progress in MMA, Muay Thai or BJJ, the ideal is 3 to 4 weekly sessions. That's the rhythm at which the body and brain truly integrate movements, where muscle memory builds.</p>
+      <p>At this rhythm, within a few months you look nothing like the beginner who hesitated over their guard. You have automatisms, fluidity, confidence.</p>
+
+      <h2>Session packs: the investment that makes sense</h2>
+      <p>To reach this rhythm without blowing your budget, session packs are the smartest solution. You commit to a coaching cycle — several weeks, a real programme — and the coach can plan your progression over time.</p>
+      <p>It's a win on every level: you commit long-term (which accelerates progress), and the coach can build a real journey over several weeks rather than a series of isolated sessions.</p>
+
+      <h2>The gym and equipment are included</h2>
+      <p>Another point many people forget to factor in: when you take a sports class at a regular gym, you pay your monthly membership on top of everything else. With private MMA coaching in Paris, <strong>the gym and all equipment used are included in the session rate</strong>. Gloves, protection, punch bags, mats — everything is provided. You arrive, you train, you leave.</p>
+      <p>No annual membership, no hidden fees, no last-minute gear to buy. The real cost of a private session, properly factored in, is often lower than a standard gym membership combined with specialist group classes.</p>
+
+      <h2>An investment in yourself — and your safety</h2>
+      <p>Combat sports aren't just sport. MMA, Muay Thai and BJJ are among the most effective disciplines for real-world self-defence. Not the choreographed self-defence of films — the concrete ability to handle an aggression situation, stay calm under pressure, and use your body effectively.</p>
+      <p>At the same time, benefits for body and mind are well documented: overall fitness, stress management, self-confidence, discipline, focus. It's a long-term wellbeing investment, not an expense.</p>
+      <p>Seen this way, €90 for an hour of private coaching in Paris with a BPJEPS-certified former professional fighter is one of the best value propositions you'll find in the capital.</p>
+
+      <h2>In summary: what's included in a private coach's rate in Paris</h2>
+      <ul>
+        <li><strong>Years of expertise</strong> focused entirely on your progress</li>
+        <li><strong>Personalised session preparation</strong> before every appointment</li>
+        <li><strong>Real-time corrections</strong> on every repetition throughout the session</li>
+        <li><strong>Constant adaptation</strong> to your physical and mental state that day</li>
+        <li><strong>The gym and all equipment included</strong> — no extra membership needed</li>
+        <li><strong>Ongoing follow-up</strong> to build genuine long-term progress</li>
+        <li><strong>Practical skills</strong> for self-defence and overall wellbeing</li>
+      </ul>
+      <p>If you're looking for a private MMA coach in Paris, the question isn't <em>"is it expensive?"</em> — it's <em>"what will it give me back?"</em>. And the answer, for those who truly commit, is always the same: far more than what they invested.</p>
+    `,
+  },
 ]
 
 export function getArticleBySlug(slug) {

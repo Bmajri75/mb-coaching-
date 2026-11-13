@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://citadel-coaching.fr/</loc>
-    <lastmod>2026-05-22</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -24,13 +24,13 @@
   </url>
   <url>
     <loc>https://citadel-coaching.fr/programmes</loc>
-    <lastmod>2026-05-22</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://citadel-coaching.fr/programmes/mma-les-bases</loc>
-    <lastmod>2026-05-22</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -41,7 +41,7 @@
   </url>
   <url>
     <loc>https://citadel-coaching.fr/programmes/muay-thai-les-bases</loc>
-    <lastmod>2026-05-22</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -52,7 +52,7 @@
   </url>
   <url>
     <loc>https://citadel-coaching.fr/programmes/bjj-les-bases</loc>
-    <lastmod>2026-05-22</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -63,25 +63,25 @@
   </url>
   <url>
     <loc>https://citadel-coaching.fr/programmes/musculation-les-bases</loc>
-    <lastmod>2026-05-22</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://citadel-coaching.fr/programmes/body-combat</loc>
-    <lastmod>2026-05-22</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://citadel-coaching.fr/blog</loc>
-    <lastmod>2026-05-22</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://citadel-coaching.fr/blog/coaching-prive-mma-paris-pourquoi</loc>
-    <lastmod>2026-05-22</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -92,7 +92,7 @@
   </url>
   <url>
     <loc>https://citadel-coaching.fr/blog/debuter-mma-paris-guide</loc>
-    <lastmod>2026-05-22</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -103,13 +103,35 @@
   </url>
   <url>
     <loc>https://citadel-coaching.fr/blog/cours-muay-thai-paris-prive</loc>
-    <lastmod>2026-05-22</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://citadel-coaching.fr/photos/fight-kick.jpg</image:loc>
       <image:title>Cours de Muay Thai Paris — coaching privé Bechir Majri</image:title>
       <image:caption>Séance de Muay Thai privée avec Bechir Majri coach certifié BPJEPS Paris</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://citadel-coaching.fr/blog/mma-revolution-arts-martiaux</loc>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://citadel-coaching.fr/photos/fight-mma.jpg</image:loc>
+      <image:title>Ce que le MMA a apporté aux arts martiaux — Bechir Majri coach Paris</image:title>
+      <image:caption>Combat MMA — illustration de l'article sur la révolution des arts martiaux par le MMA</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://citadel-coaching.fr/blog/prix-coach-prive-paris</loc>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://citadel-coaching.fr/photos/coaching-avant-combat.jpg</image:loc>
+      <image:title>Prix d'un coach privé à Paris — Bechir Majri coaching MMA</image:title>
+      <image:caption>Bechir Majri coach privé MMA à Paris explique sa méthode à son élève avant le combat</image:caption>
     </image:image>
   </url>
 </urlset>
